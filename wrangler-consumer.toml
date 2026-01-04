@@ -1,0 +1,51 @@
+# Queue Consumer Worker Configuration
+name = "media-processor-consumer"
+main = "src/queue-consumer.ts"
+compatibility_date = "2024-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# ==================== D1 Database ====================
+[[d1_databases]]
+binding = "DB"
+database_name = "media-processor-db"
+database_id = "379d9de2-b884-4eb2-be2f-fdbf966aa688"
+
+# ==================== KV Namespace ====================
+[[kv_namespaces]]
+binding = "TASK_STATUS"
+id = "5eca7a98940740ff926301aeabb6c02b"
+preview_id = "5eca7a98940740ff926301aeabb6c02b"
+
+# ==================== Queue Consumer ====================
+[[queues.consumers]]
+queue = "media-processing"
+max_batch_size = 10
+max_batch_timeout = 30
+max_retries = 3
+max_concurrency = 10
+
+# ==================== Limits ====================
+[limits]
+cpu_ms = 300000  # 5 minutes (300 seconds) - increased for FFmpeg container operations
+
+# ==================== FFmpeg Container ====================
+[[containers]]
+class_name = "FFmpegContainer"
+image = "./containers/ffmpeg/Dockerfile"
+max_instances = 5
+
+[[durable_objects.bindings]]
+name = "FFMPEG_CONTAINER"
+class_name = "FFmpegContainer"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["FFmpegContainer"]
+
+# ==================== Environment Variables ====================
+[vars]
+ENVIRONMENT = "production"
+
+# ==================== Observability ====================
+[observability]
+enabled = true

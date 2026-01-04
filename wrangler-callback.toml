@@ -1,0 +1,15 @@
+#:schema node_modules/wrangler/config-schema.json
+name = "media-processor-callback"
+main = "src/callback-receiver.ts"
+compatibility_date = "2024-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# KV namespace for storing callback logs
+[[kv_namespaces]]
+binding = "CALLBACK_LOGS"
+id = "67d841c3d5f648b2a824be3f67f7e610"
+preview_id = "ef0df7f1991e495db9b8841cea57eaa0"
+
+# Workers binding
+[observability]
+enabled = true

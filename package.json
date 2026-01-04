@@ -1,0 +1,46 @@
+{
+  "name": "cloudflare-media-processor",
+  "version": "1.0.0",
+  "description": "Universal media processing service on Cloudflare Workers with R2 storage",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "dev:consumer": "wrangler dev -c wrangler-consumer.toml --port 8788",
+    "deploy": "wrangler deploy",
+    "deploy:consumer": "wrangler deploy -c wrangler-consumer.toml",
+    "deploy:dlq": "wrangler deploy -c wrangler-dlq.toml",
+    "deploy:all": "npm run deploy && npm run deploy:consumer && npm run deploy:dlq",
+    "setup": "node scripts/setup.js",
+    "test": "vitest",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "test:setup": "bash scripts/setup-callback-worker.sh",
+    "test:cleanup": "bash scripts/cleanup-callback-worker.sh",
+    "dev:all": "wrangler dev -c wrangler.toml -c wrangler-consumer.toml --persist-to .wrangler/state",
+    "cli": "tsx scripts/cli.ts",
+    "db:migrate": "wrangler d1 execute media-processor-db --remote --file=./scripts/schema.sql",
+    "db:migrate:local": "wrangler d1 execute media-processor-db --local --file=./scripts/schema.sql"
+  },
+  "keywords": [
+    "cloudflare",
+    "workers",
+    "media-processing",
+    "image-compression",
+    "video-processing",
+    "r2",
+    "wasm"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20240620.0",
+    "@types/node": "^20.11.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.0",
+    "wrangler": "^4.54.0"
+  },
+  "dependencies": {
+    "@cloudflare/containers": "^0.0.31",
+    "aws4fetch": "^1.0.20"
+  }
+}

@@ -1,0 +1,36 @@
+# API Gateway Worker Configuration
+name = "media-processor-gateway"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# ==================== D1 Database ====================
+[[d1_databases]]
+binding = "DB"
+database_name = "media-processor-db"
+database_id = "379d9de2-b884-4eb2-be2f-fdbf966aa688"
+
+# ==================== KV Namespaces ====================
+[[kv_namespaces]]
+binding = "TASK_STATUS"
+id = "5eca7a98940740ff926301aeabb6c02b"
+preview_id = "5eca7a98940740ff926301aeabb6c02b"
+
+[[kv_namespaces]]
+binding = "REQUEST_CACHE"
+id = "7df8d6ad505d4041b0753f4b03a41fb9"
+preview_id = "7df8d6ad505d4041b0753f4b03a41fb9"
+
+# ==================== Queue Producer ====================
+[[queues.producers]]
+queue = "media-processing"
+binding = "MEDIA_QUEUE"
+
+# ==================== Environment Variables ====================
+[vars]
+ENVIRONMENT = "production"
+API_VERSION = "v1"
+
+# ==================== Limits ====================
+[limits]
+cpu_ms = 30000  # 30 seconds

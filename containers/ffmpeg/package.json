@@ -1,0 +1,12 @@
+{
+  "name": "ffmpeg-container",
+  "version": "1.0.0",
+  "description": "FFmpeg REST API for Cloudflare Containers",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "fluent-ffmpeg": "^2.1.2"
+  }
+}
